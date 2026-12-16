@@ -1,7 +1,7 @@
 Unreleased Changes
 ------------------
 
-* Fix - Return 400 Bad Request for request bodies that are not a JSON object. (#14)
+* Issue - Return 400 Bad Request instead of 401 Unauthorized or 500 Internal Server Error for request bodies that are not a JSON object. (#14)
 
 0.2.0 (2026-04-28)
 ------------------

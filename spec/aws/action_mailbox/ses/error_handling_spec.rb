@@ -15,6 +15,7 @@ describe 'error handling', type: :request do
       expect do
         post inbound_email_url, params: '', headers: { 'Content-Type' => 'application/json' }
       end.not_to raise_error
+      expect(response).to have_http_status(:bad_request)
     end
   end
 
