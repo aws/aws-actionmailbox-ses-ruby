@@ -39,7 +39,7 @@ group :development do
 end
 
 group :test do
-  gem 'rspec-rails'
+  gem 'rspec-rails', '>= 6' # avoid fallback to rspec-rails 2.x
   gem 'webmock'
 end
 
