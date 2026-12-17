@@ -15,6 +15,7 @@ describe 'error handling', type: :request do
       expect do
         post inbound_email_url, params: '', headers: { 'Content-Type' => 'application/json' }
       end.not_to raise_error
+      expect(response).to have_http_status(:bad_request)
     end
   end
 
@@ -23,6 +24,16 @@ describe 'error handling', type: :request do
       expect do
         post inbound_email_url, params: 'not json', headers: { 'Content-Type' => 'application/json' }
       end.not_to raise_error
+    end
+  end
+
+  context 'when request body is not a JSON object' do
+    it 'returns bad request' do
+      post inbound_email_url, params: 'not json', headers: { 'Content-Type' => 'application/json' }
+      expect(response).to have_http_status(:bad_request)
+
+      post inbound_email_url, params: '[]', headers: { 'Content-Type' => 'application/json' }
+      expect(response).to have_http_status(:bad_request)
     end
   end
 
