@@ -1,6 +1,9 @@
 Unreleased Changes
 ------------------
 
+0.2.1 (2026-12-21)
+------------------
+
 * Issue - Return 400 Bad Request instead of 401 Unauthorized or 500 Internal Server Error for request bodies that are not a JSON object. (#14)
 
 * Issue - Pass S3-stored emails to Action Mailbox as binary so emails with non-UTF-8 bytes no longer fail with 500 Internal Server Error. (#13)
