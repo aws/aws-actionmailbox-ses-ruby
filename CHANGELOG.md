@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Issue - Avoid duplicate `aws-actionmailbox-ses` entries in client User-Agent framework lists.
+
 0.2.1 (2026-12-21)
 ------------------
 
