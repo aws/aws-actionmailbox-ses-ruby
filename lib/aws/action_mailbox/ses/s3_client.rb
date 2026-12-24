@@ -22,7 +22,9 @@ module Aws
             client = Aws::S3::Client.new(
               **::Rails.configuration.action_mailbox.ses.s3_client_options
             )
-            client.config.user_agent_frameworks << 'aws-actionmailbox-ses'
+            frameworks = client.config.user_agent_frameworks
+            framework = 'aws-actionmailbox-ses'
+            frameworks << framework unless frameworks.include?(framework)
             client
           end
         end
