@@ -116,7 +116,9 @@ describe 'inbound email', type: :request do
       post inbound_email_url, params: s3_payload, as: :json
 
       expect(response).to have_http_status(:no_content)
-      expect(ActionMailbox::InboundEmail.last.raw_email.download.b).to eq(non_utf8_email)
+      expect(ActionMailbox::InboundEmail.last.raw_email.download.b).to eq(
+        "X-Original-To: recipient@example.com\n#{non_utf8_email}".b
+      )
     end
   end
 end
